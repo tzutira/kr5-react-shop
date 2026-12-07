@@ -1,9 +1,10 @@
 import { formatPrice } from '../site/product-utils.js';
 import WatchGallery from './WatchGallery.jsx';
 
-export default function ProductCard({ product, featured }) {
+export default function ProductCard({ product, featured, onAddToCart }) {
   const { id, title, image, isAvailable, description, price } = product;
   const formattedPrice = featured ? `${price.toLocaleString('ru-RU')} ₽` : formatPrice(price);
+  const addButtonLabel = featured ? 'В корзину' : 'Добавить';
 
   return (
     <article className="product-card" data-product-id={id}>
@@ -14,7 +15,9 @@ export default function ProductCard({ product, featured }) {
       {!featured && <p className="product-card__status">{isAvailable ? 'В наличии' : 'Нет в наличии'}</p>}
       <div className="product-card__actions">
         <button className="button button--primary product-card__button" type="button" data-action="add-to-cart"
-          data-product-id={id} disabled={!isAvailable}>{isAvailable ? 'В корзину' : 'Недоступно'}</button>
+          data-product-id={id} disabled={!isAvailable} onClick={() => onAddToCart?.(product)}>
+          {isAvailable ? addButtonLabel : 'Недоступно'}
+        </button>
       </div>
     </article>
   );

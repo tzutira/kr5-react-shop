@@ -1,8 +1,8 @@
 import './App.css';
-import Catalog from './components/Catalog.jsx';
 import Header from './components/Header.jsx';
 import Home from './components/Home.jsx';
 import OrderDialog from './components/OrderDialog.jsx';
+import CatalogPage from './pages/CatalogPage.jsx';
 
 export default function App({ page, products }) {
   const isCatalog = page === 'catalog';
@@ -11,7 +11,7 @@ export default function App({ page, products }) {
     <>
       <a className="skip-link" href="#main">Перейти к основному содержимому</a>
       <Header page={page} />
-      {isCatalog ? <Catalog products={products} /> : <Home products={products} />}
+      {isCatalog ? <CatalogPage /> : <Home products={products} />}
       <footer className="site-footer">
         <div className="site-footer__inner">
           <p className="site-footer__text">© 2026 NOIR · Учебный магазин винтажных часов</p>

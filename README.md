@@ -28,6 +28,12 @@ npm run preview
 
 Собранный сайт находится в `dist/`. `npm run preview` запускает локальный просмотр сборки.
 
+## Публикация на GitHub Pages
+
+В настройках репозитория в разделе **Settings → Pages → Build and deployment → Source** выберите **GitHub Actions**. После обновления ветки `main` workflow **Deploy NOIR to GitHub Pages** соберёт проект и опубликует папку `dist/`. Запустить его вручную можно на вкладке **Actions**, выбрав ветку `main`.
+
+[Открыть сайт NOIR](https://tzutira.github.io/kr5-react-shop/)
+
 ## Структура
 
 | Путь | Назначение |

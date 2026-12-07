@@ -1,6 +1,6 @@
-const applicationForm = document.querySelector('.order-form');
+import { clearFieldError, showFieldError, updateFieldError } from './site.js';
 
-if (applicationForm) {
+export function initializeOrderValidation(applicationForm) {
   const nameInput = applicationForm.querySelector('#order-name');
   const emailInput = applicationForm.querySelector('#order-email');
   const phoneInput = applicationForm.querySelector('#order-phone');
@@ -65,7 +65,6 @@ if (applicationForm) {
       return;
     }
 
-    console.log('Форма прошла учебную проверку; данные не отправлены.');
     formMessage.textContent = 'Форма прошла учебную проверку. Данные не отправлены.';
     applicationForm.reset();
     formMessage.focus();
